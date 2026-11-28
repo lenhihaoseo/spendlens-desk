@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "spendlens_advisor",
+  "front_man": "spendlens_architect",
+  "available": false,
+  "reason": "This is a static bundle; peer rate-card verification runs via cross-origin agent composition and the companion Pricing Beacon MCP server."
+}

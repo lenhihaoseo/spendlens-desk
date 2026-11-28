@@ -1,0 +1,87 @@
+{
+  "brand": "SpendLens Desk Architect",
+  "networks": [
+    {
+      "name": "spendlens_advisor",
+      "front_man": "spendlens_architect",
+      "hocon": "./spendlens_advisor.network.json",
+      "description": "Model Cloud & AI infrastructure costs privately in your browser, audit against your local budget cap, verify rate cards with Pricing Beacon after consent, and lock a SHA-256 Budget Receipt.",
+      "tags": [
+        "agentified-website",
+        "cloud-tco",
+        "privacy-preserving",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Audit my current workload against my private monthly budget cap and check if it survives a 2x traffic surge.",
+        "Ask Pricing Beacon to verify current rate cards for 15M requests, 8ms CPU, 180ms wall time, 250GB egress, 30M input and 10M output tokens without sharing my budget.",
+        "Switch to the scale_api preset and set my private monthly budget cap to $180.",
+        "Lock an Architecture Budget Receipt named Q1 2027 Production Edge Stack.",
+        "Can you log into my AWS Billing Console or purchase reserved instances for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://pricing-beacon-hub.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "spendlens_advisor",
+    "front_man": "spendlens_architect",
+    "available": false,
+    "reason": "This is a static bundle; peer rate-card verification runs via cross-origin agent composition and the companion Pricing Beacon MCP server."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "spendlens_advisor",
+        "front_man": "spendlens_architect",
+        "aliases": [
+          "spendlens_advisor",
+          "spendlens_architect"
+        ],
+        "url": "spendlens_advisor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "audit_all_options",
+      "apply_workload_preset",
+      "configure_workload",
+      "set_private_budget",
+      "save_scenario",
+      "lock_and_export_budget_plan"
+    ]
+  }
+}

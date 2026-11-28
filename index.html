@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendLens Desk — Private Cloud &amp; AI Cost Workbench</title>
+  <meta name="description" content="Private browser-local Cloud & AI cost workbench and Bill-Shock Detector federated across independent Open Agentic Web origins." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="js/spendlens-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">SL</span>
+        <div>
+          <h1 class="brand-title">SpendLens Desk</h1>
+          <p class="brand-sub">Private Cloud &amp; AI FinOps · Budget stays in your browser</p>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#workbench" class="nav-link active">Workbench</a>
+        <a href="#assistant" class="nav-link">AI Architect</a>
+        <a href="#trust-audit" class="nav-link">Privacy &amp; SHA-256</a>
+        <a id="partner-pricing-beacon-link" class="nav-ext" href="https://pricing-beacon-hub.github.io/" target="_blank" rel="noopener">Pricing Beacon ↗</a>
+        <span class="ver-chip" title="Workbench state version"><span id="desk-version">v0</span></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell main-flow">
+    <!-- PRIMARY SECTION: Above-the-fold interactive workbench -->
+    <section id="workbench" class="workspace-grid" aria-label="Cloud and AI Cost Workbench">
+      <!-- LEFT RAIL: Compact Controls & Private Budget -->
+      <aside class="rail">
+        <div class="block">
+          <div class="block-head">
+            <h2>Workload &amp; Stack</h2>
+            <div class="seg-group" role="group" aria-label="Load workload preset">
+              <button type="button" class="preset-btn" id="preset-indie" data-preset="indie_saas">2M</button>
+              <button type="button" class="preset-btn active" id="preset-growth" data-preset="growth_ai">15M</button>
+              <button type="button" class="preset-btn" id="preset-scale" data-preset="scale_api">50M</button>
+            </div>
+          </div>
+
+          <form id="workload-form" class="compact-form">
+            <div class="stack-selectors">
+              <label>
+                <span>Compute</span>
+                <select id="sl-compute-select">
+                  <option value="cloudflare_workers">Cloudflare Workers</option>
+                  <option value="aws_lambda">AWS Lambda (Arm64)</option>
+                  <option value="vercel_pro">Vercel Pro (Fluid)</option>
+                </select>
+              </label>
+              <label>
+                <span>LLM Model</span>
+                <select id="sl-llm-select">
+                  <option value="anthropic_claude_haiku">Claude Haiku 5.5</option>
+                  <option value="openai_gpt4o_mini">OpenAI GPT-4o-mini</option>
+                  <option value="google_gemini_flash_lite">Gemini Flash-Lite</option>
+                  <option value="google_gemini_flash">Gemini Flash</option>
+                  <option value="anthropic_claude_sonnet">Claude Sonnet 5.5</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label><span>Req / mo</span><input id="sl-requests" type="number" min="0" step="500000" value="15000000" /></label>
+              <label><span>CPU (ms)</span><input id="sl-cpu-ms" type="number" min="0.1" step="1" value="8" /></label>
+              <label><span>Wall (ms)</span><input id="sl-wall-ms" type="number" min="1" step="10" value="180" /></label>
+              <label><span>RAM (MB)</span><input id="sl-memory-mb" type="number" min="128" max="10240" step="128" value="256" /></label>
+              <label><span>Egress (GB)</span><input id="sl-egress-gb" type="number" min="0" step="25" value="250" /></label>
+              <label><span>In Tok (M)</span><input id="sl-input-tokens" type="number" min="0" step="5" value="30" /></label>
+              <label><span>Out Tok (M)</span><input id="sl-output-tokens" type="number" min="0" step="2" value="10" /></label>
+              <label><span>Cache (0–1)</span><input id="sl-cache-ratio" type="number" min="0" max="1" step="0.05" value="0.15" /></label>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" id="sl-btn-recalc" class="btn btn-solid">Recalculate</button>
+              <button type="button" id="sl-btn-save-scenario" class="btn btn-line">Save Draft</button>
+            </div>
+
+            <details class="drawer">
+              <summary>Import <code>package.json</code> / <code>requirements.txt</code></summary>
+              <textarea id="sl-manifest-input" rows="4" placeholder="Paste package.json or requirements.txt (parsed locally in browser)..."></textarea>
+              <div class="btn-row">
+                <button type="button" id="sl-btn-load-sample-manifest" class="btn btn-line btn-sm">Load Sample</button>
+                <button type="button" id="sl-btn-analyze-manifest" class="btn btn-solid btn-sm">Detect &amp; Audit</button>
+              </div>
+              <p id="sl-manifest-result" class="hint-text"></p>
+            </details>
+          </form>
+        </div>
+
+        <div class="block vault-block" aria-labelledby="vault-heading">
+          <div class="block-head">
+            <h2 id="vault-heading">Private Budget</h2>
+            <span class="tag-local">Local Only</span>
+          </div>
+          <div class="vault-fields">
+            <label>
+              <span>Monthly Cap (USD)</span>
+              <input id="sl-budget-cap" type="number" min="1" step="10" value="40" />
+            </label>
+            <label>
+              <span>Project Codename</span>
+              <input id="sl-project-codename" type="text" maxlength="60" value="Project Phoenix" />
+            </label>
+          </div>
+          <div class="lock-stack">
+            <label>
+              <span>Receipt Label</span>
+              <input id="sl-plan-name" type="text" maxlength="80" value="Q1 2027 Production Edge Stack" />
+            </label>
+            <button type="button" id="sl-btn-lock-plan" class="btn btn-accent">Lock SHA-256 Receipt</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN STAGE: Live KPIs, 3-Origin Strip, Bill-Shock Alerts & Side-by-Side Comparison -->
+      <div class="stage">
+        <div id="budget-summary-card" class="summary-strip" aria-live="polite"></div>
+        <div id="trust-pipeline-strip" class="trust-strip" aria-live="polite"></div>
+
+        <section class="block" aria-labelledby="shock-heading">
+          <div class="block-head">
+            <h2 id="shock-heading">Bill-Shock Detector</h2>
+            <span class="meta-note">Deterministic cost traps · Zero API key needed</span>
+          </div>
+          <div id="bill-shock-box" aria-live="polite"></div>
+        </section>
+
+        <section class="block" aria-labelledby="matrix-heading">
+          <div class="block-head">
+            <h2 id="matrix-heading">Provider Cost Breakdown</h2>
+            <span class="meta-note">Ranked monthly USD · Live source links</span>
+          </div>
+          <div id="comparison-matrix" aria-live="polite"></div>
+          <div id="budget-receipt-box" class="receipt-box" hidden aria-live="polite"></div>
+          <div id="saved-scenarios-box" class="scenarios-box" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CORE AGENTIC SECTION: 2-Agent Assistant + Cross-Origin Consent -->
+    <section id="assistant" class="block assistant-block" aria-labelledby="assistant-heading">
+      <div class="block-head">
+        <div>
+          <h2 id="assistant-heading">SpendLens AI Architect</h2>
+          <p class="meta-note">Audits privately against your local cap, consults Pricing Beacon (Origin 2) &amp; Vercel MCP (Origin 3) only after your Consent Card, and confirms irreversible receipts.</p>
+        </div>
+      </div>
+      <p id="assistant-status" class="status-line" role="status">Connecting the assistant… You can still use the full workbench above without an API key.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <p class="assistant-note">Privacy: Chat messages and page data go only to the LLM provider you choose in AI model settings. Your API key and private budget never leave Origin 1 to peer sites.</p>
+    </section>
+
+    <!-- SECONDARY SECTION (BOTTOM): Privacy Diff & Cryptographic Peer Verification -->
+    <section id="trust-audit" class="block secondary-block" aria-labelledby="privacy-heading">
+      <div class="block-head">
+        <div>
+          <h2 id="privacy-heading">Trust Boundary &amp; Peer SHA-256 Audit</h2>
+          <p class="meta-note">Live cryptographic verification against <a id="partner-beacon-footer-link" href="https://pricing-beacon-hub.github.io/" target="_blank" rel="noopener">Pricing Beacon (Origin 2)</a> and exact egress payload preview.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="sl-btn-verify-peer" class="btn btn-line btn-sm">Verify Peer SHA-256</button>
+          <button type="button" id="sl-btn-tamper-test" class="btn btn-line btn-sm">Simulate 1-Byte Tamper</button>
+          <button type="button" id="sl-btn-injection-test" class="btn btn-line btn-sm">Simulate Prompt-Injection</button>
+        </div>
+      </div>
+      <div id="peer-sync-status" class="sync-banner" aria-live="polite"></div>
+      <div id="injection-defense-result" class="sync-banner" hidden aria-live="polite"></div>
+      <div id="privacy-diff-box" class="diff-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span id="contact">SpendLens Desk · Open Agentic Web MVP 0.3</span>
+      <div class="footer-links">
+        <a href="./agent-manifest.json">manifest</a>
+        <a href="./spendlens_advisor.network.json">network.json</a>
+        <a href="./.well-known/agent-card.json">agent-card</a>
+        <a href="https://pricing-beacon-mcp.vercel.app/health" target="_blank" rel="noopener">Origin 3 MCP</a>
+        <a href="https://cognizant-agenticweb.devpost.com" target="_blank" rel="noopener">Devpost</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

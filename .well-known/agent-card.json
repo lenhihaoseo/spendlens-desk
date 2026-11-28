@@ -1,0 +1,18 @@
+{
+  "name": "SpendLens Desk",
+  "description": "Privacy-preserving Cloud & AI TCO workbench conforming to Worldwide Agentic Web MVP Profile 0.3, federated with Pricing Beacon across origins.",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "evaluate_public_stack",
+      "name": "Evaluate Public Cloud & AI Stack",
+      "description": "Deterministically compares Compute and LLM API costs for reference workloads without exposing private budgets."
+    }
+  ]
+}
